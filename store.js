@@ -4,7 +4,7 @@ const PRODUCTS = [
         name: "Aura White Edition",
         price: 249,
         description: "The purest typing experience. Gateron White switches, PBT keycaps, and a minimalist aluminum frame.",
-        image: "https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&q=80&w=800",
+        image: "assets/prod1.jpg",
         category: "Minimalist"
     },
     {
@@ -12,7 +12,7 @@ const PRODUCTS = [
         name: "Aura Midnight",
         price: 279,
         description: "Deep space aesthetics. Linear black switches with a weighted brass plate for stability.",
-        image: "https://images.unsplash.com/photo-1618384881928-bb7529c9477c?auto=format&fit=crop&q=80&w=800",
+        image: "assets/prod2.jpg",
         category: "Professional"
     },
     {
@@ -20,7 +20,7 @@ const PRODUCTS = [
         name: "Aura Neon Pulse",
         price: 299,
         description: "For the creators. RGB integrated per-key lighting with clicky blue switches for tactile feedback.",
-        image: "https://images.unsplash.com/photo-1511467687858-23d96c367421?auto=format&fit=crop&q=80&w=800",
+        image: "assets/prod3.jpg",
         category: "Gaming"
     },
     {
@@ -28,7 +28,7 @@ const PRODUCTS = [
         name: "Aura Stealth",
         price: 329,
         description: "The ultimate silent weapon. Lubricated silent switches and sound-dampening foam.",
-        image: "https://images.unsplash.com/photo-1541140532154-b0566756a7c5?auto=format&fit=crop&q=80&w=800",
+        image: "assets/prod4.jpg",
         category: "Office"
     }
 ];
