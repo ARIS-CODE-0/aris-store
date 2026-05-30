@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kinesis Aura | Premium Mechanical Keyboards</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">Kinesis Aura</a>
+        <div class="nav-links">
+            <a href="#shop">Shop</a>
+            <a href="#" onclick="alert('About section coming soon!')">About</a>
+            <a href="cart.html" class="cart-link">Cart <span id="cart-count">0</span></a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Precision in <br>Every Keystroke.</h1>
+        <p>Custom-engineered mechanical keyboards designed for architects, developers, and enthusiasts. Elegance meets acoustics.</p>
+        <a href="#shop" class="btn-main">Explore the Collection</a>
+    </section>
+
+    <h2 id="shop" class="section-title">Our Collection</h2>
+    <div class="products-grid" id="products-container">
+        <!-- Products injected via JS -->
+    </div>
+
+    <footer style="text-align: center; padding: 60px 0; color: var(--text-muted); font-size: 0.9rem; border-top: 1px solid var(--border);">
+        <p>&copy; 2026 Kinesis Aura Labs. All rights reserved.</p>
+    </footer>
+
+    <script src="store.js"></script>
+    <script>
+        const container = document.getElementById('products-container');
+        PRODUCTS.forEach(product => {
+            container.innerHTML += `
+                <div class="product-card">
+                    <img src="${product.image}" class="product-img" alt="${product.name}">
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <span class="price">$${product.price}</span>
+                        <button class="btn-add" onclick="addToCart(${product.id})">Add to Cart</button>
+                    </div>
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Kinesis Aura</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">Kinesis Aura</a>
+        <div class="nav-links">
+            <a href="index.html#shop">Shop</a>
+            <a href="cart.html" class="cart-link">Cart <span id="cart-count">0</span></a>
+        </div>
+    </nav>
+
+    <div class="page-container">
+        <h1 class="section-title" style="text-align: left; margin-top: 0;">Checkout</h1>
+        <div class="checkout-form">
+            <form id="checkout-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" required placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label>Shipping Address</label>
+                    <input type="text" required placeholder="Street, City, Country">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" required placeholder="email@example.com">
+                </div>
+                <hr style="border:0; border-top:1px solid var(--border); margin:30px 0;">
+                <h3>Payment Details</h3>
+                <div class="form-group">
+                    <label>Card Number</label>
+                    <input type="text" required placeholder="4242 4242 4242 4242">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label>Expiry Date</label>
+                        <input type="text" required placeholder="MM/YY">
+                    </div>
+                    <div class="form-group">
+                        <label>CVC</label>
+                        <input type="text" required placeholder="123">
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">Complete Order</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="store.js"></script>
+    <script>
+        document.getElementById('checkout-form').onsubmit = function(e) {
+            e.preventDefault();
+            // Clear cart after payment
+            saveCart([]);
+            window.location.href = 'success.html';
+        };
+    </script>
+</body>
+</html>

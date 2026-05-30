@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | Kinesis Aura</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">Kinesis Aura</a>
+        <div class="nav-links">
+            <a href="index.html#shop">Shop</a>
+            <a href="cart.html" class="cart-link">Cart <span id="cart-count">0</span></a>
+        </div>
+    </nav>
+
+    <div class="page-container">
+        <h1 class="section-title" style="text-align: left; margin-top: 0;">Your Cart</h1>
+        <div id="cart-items">
+            <!-- Items injected via JS -->
+        </div>
+        <div class="cart-summary" id="cart-total">
+            Total: $0
+        </div>
+        <div style="text-align: right; margin-top: 30px;">
+            <a href="checkout.html" class="btn-main">Proceed to Checkout</a>
+        </div>
+    </div>
+
+    <script src="store.js"></script>
+    <script>
+        const itemsContainer = document.getElementById('cart-items');
+        const totalElement = document.getElementById('cart-total');
+        const cart = getCart();
+
+        if (cart.length === 0) {
+            itemsContainer.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding: 40px;">Your cart is currently empty.</p>`;
+        } else {
+            let total = 0;
+            cart.forEach(item => {
+                total += item.price * item.quantity;
+                itemsContainer.innerHTML += `
+                    <div class="cart-item">
+                        <div style="display:flex; align-items:center; gap:20px;">
+                            <img src="${item.image}" alt="${item.name}">
+                            <div class="cart-details">
+                                <h4>${item.name}</h4>
+                                <p style="color:var(--text-muted); margin:0;">Qty: ${item.quantity}</p>
+                            </div>
+                        </div>
+                        <span class="price">$${item.price * item.quantity}</span>
+                    </div>
+                `;
+            });
+            totalElement.innerText = `Total: $${total}`;
+        }
+    </script>
+</body>
+</html>
